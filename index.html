@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="knopka">
+        <a href="igra.html">
+            <button id="btn" class="btn"></button>
+        </a>
+    </div>
+    <audio id="sound" src="click.mp3" preload="auto"></audio>
+<script>
+    const btn = document.getElementById("btn");
+    const sound = document.getElementById("sound");
+
+    btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        localStorage.setItem('startTimerOnIndex', '1');
+        sound.currentTime = 0;
+        sound.play();
+        setTimeout(() => {
+            window.location.href = "igra.html";
+        }, 300);
+    });
+</script>
+</body>
+</html>

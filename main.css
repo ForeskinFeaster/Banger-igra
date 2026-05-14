@@ -1,0 +1,53 @@
+
+.back1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    z-index: 1000;
+}
+
+body {
+    position: relative;
+    z-index: 0;
+    background-image: url(Screenshot\ 2026-05-13\ 205401.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.5);
+}
+
+.knopka {
+    display: grid;
+    margin-top: 38%;
+    left: 43%;
+    position: fixed;
+    z-index: 1;
+}
+
+.btn {
+    border: 0px;
+    background: none;
+    width: 50px;
+    height: 50px;
+    font-weight: bolder;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}

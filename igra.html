@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grizuni</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="timer-panel">
+    <div id="countdown">01:00</div>
+</div>
+
+<div class="vseovali">
+    <div class="oval1"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval2"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval3"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval4"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval5"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval6"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval7"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval8"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval9"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval10"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+    <div class="oval11"><img class="imga" src="ddd-removebg-preview.png" data-alt="ddd2.png" alt=""></div>
+</div>
+<img class="explosion" src="https://media.tenor.com/3fyi_gDF-XEAAAAj/explode.gif" alt="">
+<audio id="clickSound" src="freesound_community-metallic-clang-100473_quiet.mp3" preload="auto"></audio>
+<script>
+const explosion = document.querySelector('.explosion');
+const clickSound = document.getElementById('clickSound');
+const countdown = document.getElementById('countdown');
+const timerStartKey = 'startTimerOnIndex';
+let timerInterval = null;
+
+function formatTime(seconds) {
+    const min = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const sec = String(seconds % 60).padStart(2, '0');
+    return `${min}:${sec}`;
+}
+
+function startTimer() {
+    clearInterval(timerInterval);
+    let remaining = 60;
+    countdown.textContent = formatTime(remaining);
+    localStorage.removeItem(timerStartKey);
+
+    timerInterval = setInterval(() => {
+        remaining -= 1;
+        countdown.textContent = formatTime(remaining);
+
+        if (remaining <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            countdown.textContent = '00:00';
+            window.location.href = 'gameover.html';
+        }
+    }, 1000);
+}
+
+if (localStorage.getItem(timerStartKey) === '1') {
+    startTimer();
+}
+
+explosion.style.display = 'none';
+document.querySelectorAll('.vseovali img').forEach(img => {
+    img.addEventListener('click', () => {
+        clickSound.currentTime = 0;
+        clickSound.play();
+        const current = img.getAttribute("src");
+        const alt = img.getAttribute("data-alt");
+        const next = alt;
+        img.setAttribute("src", next);
+        img.setAttribute("data-alt", current);
+        img.classList.toggle('alt');
+        if (next === 'ddd2.png') {
+            const rect = img.getBoundingClientRect();
+            explosion.style.position = 'fixed';
+            explosion.style.top = (rect.top + rect.height / 2) + 'px';
+            explosion.style.left = (rect.left + rect.width / 2) + 'px';
+            explosion.style.transform = 'translate(-50%, -50%)';
+            explosion.style.display = 'none';
+            
+            setTimeout(() => {
+                img.style.display = 'none';
+                explosion.style.display = 'block';
+                setTimeout(() => {
+                    explosion.style.display = 'none';
+                }, 400);
+            }, 1000);
+        }
+    });
+});
+</script>
+</body>
